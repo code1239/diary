@@ -50,16 +50,17 @@ function markHtml(text: string, marks: RichTextNode["marks"]): string {
   return s;
 }
 
-export function docToHtml(node: RichTextDoc | RichTextNode | null | undefined): string {
+/** `headingOffset` demotes headings, e.g. when entries are nested under a per-entry heading. */
+export function docToHtml(node: RichTextDoc | RichTextNode | null | undefined, headingOffset = 0): string {
   if (!node) return "";
   const n = node as RichTextNode;
-  const inner = () => (n.content ?? []).map(docToHtml).join("");
+  const inner = () => (n.content ?? []).map((c) => docToHtml(c, headingOffset)).join("");
   switch (n.type) {
     case "doc": return inner();
     case "text": return markHtml(n.text ?? "", n.marks);
     case "paragraph": return `<p>${inner()}</p>`;
     case "heading": {
-      const level = Math.min(6, Math.max(1, Number(n.attrs?.level ?? 2)));
+      const level = Math.min(6, Math.max(1, Number(n.attrs?.level ?? 2) + headingOffset));
       return `<h${level}>${inner()}</h${level}>`;
     }
     case "bulletList": return `<ul>${inner()}</ul>`;
@@ -90,30 +91,30 @@ function inlineMd(n: RichTextNode): string {
     .join("");
 }
 
-function blockMd(n: RichTextNode, indent = ""): string[] {
+function blockMd(n: RichTextNode, indent = "", ho = 0): string[] {
   switch (n.type) {
     case "paragraph": return [indent + inlineMd(n)];
-    case "heading": return [`${"#".repeat(Number(n.attrs?.level ?? 2))} ${inlineMd(n)}`];
-    case "blockquote": return (n.content ?? []).flatMap((c) => blockMd(c)).map((l) => `> ${l}`);
+    case "heading": return [`${"#".repeat(Math.min(6, Number(n.attrs?.level ?? 2) + ho))} ${inlineMd(n)}`];
+    case "blockquote": return (n.content ?? []).flatMap((c) => blockMd(c, "", ho)).map((l) => `> ${l}`);
     case "codeBlock": return ["```", docToText(n), "```"];
     case "horizontalRule": return ["---"];
     case "bulletList":
     case "orderedList":
       return (n.content ?? []).flatMap((item, i) => {
         const bullet = n.type === "bulletList" ? "- " : `${i + 1}. `;
-        const lines = (item.content ?? []).flatMap((c) => blockMd(c, indent + "   "));
+        const lines = (item.content ?? []).flatMap((c) => blockMd(c, indent + "   ", ho));
         if (lines.length === 0) return [indent + bullet];
         lines[0] = indent + bullet + lines[0].trimStart();
         return lines;
       });
-    default: return (n.content ?? []).flatMap((c) => blockMd(c, indent));
+    default: return (n.content ?? []).flatMap((c) => blockMd(c, indent, ho));
   }
 }
 
-export function docToMarkdown(doc: RichTextDoc | null | undefined): string {
+export function docToMarkdown(doc: RichTextDoc | null | undefined, headingOffset = 0): string {
   if (!doc) return "";
   return (doc.content ?? [])
-    .map((b) => blockMd(b).join("\n"))
+    .map((b) => blockMd(b, "", headingOffset).join("\n"))
     .join("\n\n")
     .trim();
 }

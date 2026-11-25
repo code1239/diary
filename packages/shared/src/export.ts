@@ -14,7 +14,7 @@ export function entriesToMarkdown(entries: Entry[], locale: Locale): string {
     if (e.mood) meta.push(`${moodEmoji(e.mood)} ${t("export.mood", { n: e.mood })}`);
     if (e.tags.length) meta.push(e.tags.map((x) => `#${x.replace(/\s+/g, "_")}`).join(" "));
     if (meta.length) head.push(`*${meta.join(" · ")}*`);
-    parts.push([...head, "", docToMarkdown(e.content)].join("\n"));
+    parts.push([...head, "", docToMarkdown(e.content, 1)].join("\n"));
   }
   return parts.join("\n\n") + "\n";
 }
@@ -33,7 +33,7 @@ export function entriesToHtml(entries: Entry[], locale: Locale, exportedAt = new
   <div class="date">${esc(formatDate(e.entryDate, locale))}</div>
   ${e.title ? `<h2>${esc(e.title)}</h2>` : ""}
   ${meta.length ? `<div class="meta">${meta.join(" · ")}</div>` : ""}
-  <div class="body">${docToHtml(e.content)}</div>
+  <div class="body">${docToHtml(e.content, 1)}</div>
 </article>`;
     })
     .join("\n");

@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The shared package ships TypeScript sources; let Next compile them.
+  transpilePackages: ["@diary/shared"],
   turbopack: {
     rules: {
       "*.css": {
