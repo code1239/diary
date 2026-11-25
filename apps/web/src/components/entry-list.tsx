@@ -192,7 +192,7 @@ export function EntryList({
       <ErrorText>{error}</ErrorText>
       {cursor && (
         <Button variant="quiet" className="w-full border border-rule" disabled={loading} onClick={loadMore}>
-          {loading ? t("common.loading") : locale === "tr" ? "Daha eski girdiler" : "Older entries"}
+          {loading ? t("common.loading") : t("entry.older")}
         </Button>
       )}
     </>

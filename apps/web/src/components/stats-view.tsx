@@ -211,7 +211,7 @@ export function StatsView() {
   function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
     return (
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-muted hover:text-ink">{locale === "tr" ? "Tablo olarak göster" : "Show as table"}</summary>
+        <summary className="cursor-pointer text-muted hover:text-ink">{t("common.showTable")}</summary>
         <table className="mt-2 w-full max-w-sm text-left tabular-nums">
           <thead>
             <tr className="border-b border-rule text-muted">

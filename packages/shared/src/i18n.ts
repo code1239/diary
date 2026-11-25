@@ -8,7 +8,7 @@ const tr = {
     loading: "Yükleniyor…", retry: "Tekrar dene", search: "Ara", clear: "Temizle",
     apply: "Uygula", yes: "Evet", no: "Hayır", optional: "isteğe bağlı", today: "Bugün",
     untitled: "Başlıksız", offline: "İnternet bağlantısı yok", somethingWrong: "Bir şeyler ters gitti",
-    confirm: "Emin misin?",
+    confirm: "Emin misin?", showTable: "Tablo olarak göster",
   },
   nav: {
     entries: "Girdiler", calendar: "Takvim", stats: "İstatistik", settings: "Ayarlar",
@@ -31,7 +31,7 @@ const tr = {
     movedToTrash: "Girdi çöp kutusuna taşındı", undo: "Geri al",
     empty: "Henüz girdi yok", emptyHint: "İlk girdini yazmak için “Yeni girdi”ye dokun.",
     noResults: "Aramana uyan girdi yok", futureDate: "Gelecek bir tarih seçilemez",
-    draftRestored: "Kaydedilmemiş taslağın geri yüklendi",
+    draftRestored: "Kaydedilmemiş taslağın geri yüklendi", older: "Daha eski girdiler",
     format: { bold: "Kalın", italic: "İtalik", strike: "Üstü çizili", h2: "Başlık", h3: "Alt başlık", bulletList: "Madde listesi", orderedList: "Numaralı liste", undo: "Geri al", redo: "Yinele" },
   },
   filters: {
@@ -101,7 +101,7 @@ const en: DeepString<Messages> = {
     loading: "Loading…", retry: "Try again", search: "Search", clear: "Clear",
     apply: "Apply", yes: "Yes", no: "No", optional: "optional", today: "Today",
     untitled: "Untitled", offline: "No internet connection", somethingWrong: "Something went wrong",
-    confirm: "Are you sure?",
+    confirm: "Are you sure?", showTable: "Show as table",
   },
   nav: {
     entries: "Entries", calendar: "Calendar", stats: "Stats", settings: "Settings",
@@ -124,7 +124,7 @@ const en: DeepString<Messages> = {
     movedToTrash: "Entry moved to trash", undo: "Undo",
     empty: "No entries yet", emptyHint: "Tap “New entry” to write your first one.",
     noResults: "No entries match your search", futureDate: "You can't pick a future date",
-    draftRestored: "Your unsaved draft was restored",
+    draftRestored: "Your unsaved draft was restored", older: "Older entries",
     format: { bold: "Bold", italic: "Italic", strike: "Strikethrough", h2: "Heading", h3: "Subheading", bulletList: "Bullet list", orderedList: "Numbered list", undo: "Undo", redo: "Redo" },
   },
   filters: {
