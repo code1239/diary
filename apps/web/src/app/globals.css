@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Defter: a ruled school notebook written in fountain-pen ink.
+ * paper / ink / pen / rule / margin are the whole palette; mood colours come from @diary/shared.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f7fa;
+  --sheet: #ffffff;
+  --ink: #1c2a5a;
+  --text: #262b3d;
+  --muted: #646b86;
+  --pen: #2f4bc7;
+  --pen-soft: #e6eaf9;
+  --rule: #d6dceb;
+  --rule-strong: #b9c2da;
+  --margin: #d9646a;
+  --danger: #c23a3a;
+  --line: 1.875rem; /* one ruled line; editor body text sits on it */
+}
+
+.dark {
+  --paper: #12172a;
+  --sheet: #182039;
+  --ink: #e4e8f6;
+  --text: #d5d9e8;
+  --muted: #8e96b5;
+  --pen: #92a5ff;
+  --pen-soft: #232d52;
+  --rule: #273050;
+  --rule-strong: #36416a;
+  --margin: #b4545a;
+  --danger: #ef7676;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-pen: var(--pen);
+  --color-pen-soft: var(--pen-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-margin: var(--margin);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-book);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-ui), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The notebook page: ruled lines + red margin. Text inside uses var(--line) as line-height. */
+.ruled {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--margin-x) - 2px), var(--margin) calc(var(--margin-x) - 2px), var(--margin) var(--margin-x), transparent var(--margin-x)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px), var(--rule) var(--line));
+  background-position: 0 0, 0 var(--rule-offset, 0px);
+  --margin-x: 3.25rem;
+}
+@media (min-width: 768px) {
+  .ruled {
+    --margin-x: 6.5rem;
+  }
+}
+
+/* TipTap content, both in the editor and read-only. */
+.prose-entry {
+  font-family: var(--font-book), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: var(--line);
+  color: var(--text);
+}
+.prose-entry p,
+.prose-entry ul,
+.prose-entry ol,
+.prose-entry blockquote {
+  margin: 0;
+}
+.prose-entry h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: var(--line);
+  margin: var(--line) 0 0;
+  color: var(--ink);
+}
+.prose-entry h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: var(--line);
+  margin: 0;
+  color: var(--ink);
+}
+.prose-entry > :first-child {
+  margin-top: 0;
+}
+.prose-entry ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-entry ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-entry blockquote {
+  border-left: 3px solid var(--rule-strong);
+  padding-left: 0.9em;
+  color: var(--muted);
+}
+.prose-entry strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+.prose-entry .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.ProseMirror {
+  outline: none;
+  min-height: calc(var(--line) * 12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Tag input uses a datalist for suggestions; hide Chrome's dropdown arrow. */
+input[list]::-webkit-calendar-picker-indicator {
+  display: none !important;
 }

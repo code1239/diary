@@ -69,8 +69,11 @@ function toEntry(row: EntryRow, tagNames: string[]): Entry {
 }
 
 function toSummary(row: EntryRow, tagNames: string[]): EntrySummary {
-  const { content: _c, contentText, ...rest } = toEntry(row, tagNames);
-  return { ...rest, excerpt: excerpt(contentText) };
+  const e = toEntry(row, tagNames);
+  return {
+    id: e.id, title: e.title, mood: e.mood, entryDate: e.entryDate, tags: e.tags, wordCount: e.wordCount,
+    createdAt: e.createdAt, updatedAt: e.updatedAt, deletedAt: e.deletedAt, excerpt: excerpt(e.contentText),
+  };
 }
 
 async function setTags(tx: Tx, userId: string, entryId: string, names: string[]) {
