@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"],
-  "crons": [{ "path": "/api/cron/purge-trash", "schedule": "17 3 * * *" }]
+  "buildCommand": "npm run db:deploy && npm run build",
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/purge-trash",
+      "schedule": "17 3 * * *"
+    }
+  ]
 }

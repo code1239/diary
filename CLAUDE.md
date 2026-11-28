@@ -65,7 +65,8 @@ Before calling work done: typecheck, lint, tests; for web UI changes also look a
 
 ## Deployment
 
-- **Vercel**: project Root Directory = `apps/web` (install runs at the repo root through workspaces). Functions in `fra1` (`apps/web/vercel.json`), next to Neon in Frankfurt; don't remove it. Env vars set by the user in the Vercel dashboard: `DATABASE_URL`, `CRON_SECRET`. Never ask for production secrets in chat.
+- **Vercel**: project Root Directory = `apps/web` (install runs at the repo root through workspaces). Functions in `fra1` (`apps/web/vercel.json`), next to Neon in Frankfurt; don't remove it. Env vars set by the user in the Vercel dashboard: `DATABASE_URL` (Production only, or via the Neon integration), `CRON_SECRET`, and `ADMIN_EMAIL` / `ADMIN_PASSWORD` for the first admin. Never ask for production secrets in chat.
+- **The build sets up the database**: `vercel.json` `buildCommand` runs `npm run db:deploy` (`scripts/deploy-db.ts`) before `next build` — applies pending migrations, then creates an admin only if none exists (never touches existing users). It skips when `DATABASE_URL` is unset. So a migration reaches production on the next deploy: check its SQL for anything destructive before pushing.
 - **Commit identity matters** (same Vercel Hobby rule as the user's `accountant` project): Vercel blocks deployments whose commit author isn't the account owner. In every new checkout run
   `git config user.name "code1239"` and `git config user.email "40316183+code1239@users.noreply.github.com"`.
 - **Android**: `cd apps/mobile && npx eas-cli@latest build --platform android --profile preview` gives an installable APK. Set the real API URL in `eas.json` first.

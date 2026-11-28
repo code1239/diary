@@ -25,25 +25,26 @@ Product decisions live in [`docs/SPEC.md`](docs/SPEC.md) and developer notes in 
 
 ## First-time setup
 
-### 1. Neon database
-1. Create a new project at [neon.tech](https://neon.tech) and choose the **Frankfurt (eu-central-1)** region.
-2. Copy the **pooled** connection string (the one containing `-pooler`).
+Nothing has to run on your computer: every Vercel build first runs `npm run db:deploy` (`apps/web/scripts/deploy-db.ts`), which applies pending migrations and creates the first admin if there is none. Already-applied migrations are skipped and existing users are never changed, so redeploys keep all data.
 
-### 2. Prepare the database (on your computer)
-```bash
-npm install
-cp apps/web/.env.example apps/web/.env.local
-# put DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD and CRON_SECRET into apps/web/.env.local
-npm run db:migrate -w web      # creates the tables
-npm run seed:admin -w web      # creates the first admin account
-```
-Generate `CRON_SECRET` with `openssl rand -hex 32`.
-
-### 3. Vercel
+### 1. Vercel project
 1. Import the GitHub repository into Vercel.
-2. Set **Root Directory** to `apps/web` (framework: Next.js, other settings default).
-3. Add the environment variables `DATABASE_URL` and `CRON_SECRET` (same values as above).
-4. Deploy. Functions run in the `fra1` region, close to Neon, and the trash is purged automatically every night.
+2. Set **Root Directory** to `apps/web` (framework: Next.js, other settings default). The build command comes from `apps/web/vercel.json`.
+
+### 2. Neon database
+In the Vercel project: **Storage → Create Database → Neon**, region **Frankfurt (eu-central-1)**, and connect it to the **Production** environment. This adds `DATABASE_URL` automatically.
+(Or create the project at [neon.tech](https://neon.tech) yourself and add its **pooled** connection string — the one containing `-pooler` — as `DATABASE_URL`.)
+
+Don't give preview deployments the production `DATABASE_URL`, or their migrations would run on real data; either leave it Production-only (preview builds then skip the database step) or let the Neon integration create a branch per preview.
+
+### 3. Environment variables (Vercel → Settings → Environment Variables)
+| Name | Value |
+|---|---|
+| `CRON_SECRET` | a random string, e.g. `openssl rand -hex 32` |
+| `ADMIN_EMAIL` | the first admin's email |
+| `ADMIN_PASSWORD` | a temporary password (min 8 characters); you're asked to change it on first sign-in |
+
+Deploy. Functions run in the `fra1` region, close to Neon, and the trash is purged automatically every night. After the first successful deploy you can delete `ADMIN_PASSWORD`; it is only used while no admin exists.
 
 ### 4. Android app
 1. Replace `https://CHANGE-ME.vercel.app` in `apps/mobile/eas.json` (two places) with your Vercel URL.
