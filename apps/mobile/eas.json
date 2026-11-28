@@ -5,11 +5,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://CHANGE-ME.vercel.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://mygunluk.vercel.app" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://CHANGE-ME.vercel.app" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://mygunluk.vercel.app" }
     }
   },
   "submit": { "production": {} }
