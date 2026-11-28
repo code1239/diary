@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Defter",
-    "slug": "defter",
+    "slug": "diary",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -64,6 +64,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6476152a-d08d-40d4-a2b6-758701e1f4a5"
+      }
+    },
+    "owner": "code1239s-team"
   }
 }
